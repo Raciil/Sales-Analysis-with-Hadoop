@@ -1,0 +1,6 @@
+hadoop/mapreduce/tp1/TokenizerMapper.class
+hadoop/mapreduce/tp1/IntSumReducer.class
+hadoop/mapreduce/tp1/SalesReducer.class
+hadoop/mapreduce/tp1/TotalSales.class
+hadoop/mapreduce/tp1/SalesMapper.class
+hadoop/mapreduce/tp1/WordCount.class

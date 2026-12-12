@@ -1,0 +1,6 @@
+/app/src/main/java/hadoop/mapreduce/tp1/IntSumReducer.java
+/app/src/main/java/hadoop/mapreduce/tp1/SalesMapper.java
+/app/src/main/java/hadoop/mapreduce/tp1/SalesReducer.java
+/app/src/main/java/hadoop/mapreduce/tp1/TokenizerMapper.java
+/app/src/main/java/hadoop/mapreduce/tp1/TotalSales.java
+/app/src/main/java/hadoop/mapreduce/tp1/WordCount.java

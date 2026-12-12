@@ -1,0 +1,77 @@
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  user: root
+  volumes:
+    - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+    - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+    - ./config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml
+    - ./config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml
+
+services:
+  namenode:
+    <<: *hadoop
+    container_name: namenode
+    hostname: namenode
+    command: bash -c "hdfs namenode -format -nonInteractive; hdfs namenode"
+    ports:
+      - "9870:9870"
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+      - nn_data:/hadoop/dfs/name
+
+  datanode1:
+    <<: *hadoop
+    container_name: datanode1
+    hostname: datanode1
+    command: hdfs datanode
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+      - dn1_data:/hadoop/dfs/data
+
+  datanode2:
+    <<: *hadoop
+    container_name: datanode2
+    hostname: datanode2
+    command: hdfs datanode
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+      - dn2_data:/hadoop/dfs/data
+
+  datanode3:
+    <<: *hadoop
+    container_name: datanode3
+    hostname: datanode3
+    command: hdfs datanode
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
+      - dn3_data:/hadoop/dfs/data
+
+  resourcemanager:
+    <<: *hadoop
+    container_name: resourcemanager
+    hostname: resourcemanager
+    command: yarn resourcemanager
+    ports:
+      - "8088:8088"
+
+  nodemanager1:
+    <<: *hadoop
+    container_name: nodemanager1
+    hostname: nodemanager1
+    command: yarn nodemanager
+
+  nodemanager2:
+    <<: *hadoop
+    container_name: nodemanager2
+    hostname: nodemanager2
+    command: yarn nodemanager
+
+volumes:
+  nn_data:
+  dn1_data:
+  dn2_data:
+  dn3_data:
